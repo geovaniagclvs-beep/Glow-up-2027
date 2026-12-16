@@ -1,0 +1,615 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIT LIFE | Seu espaço fitness</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+:root {
+  --pink: #ed8eaf;
+  --light: #fff0f5;
+  --dark: #29232a;
+  --white: #ffffff;
+  --gray: #777;
+}
+
+body {
+  background: #fff8fa;
+  color: var(--dark);
+}
+
+header {
+  background: white;
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 12px #0000000c;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  color: var(--pink);
+  letter-spacing: 2px;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--dark);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+nav a:hover {
+  color: var(--pink);
+}
+
+.menu-btn {
+  display: none;
+  border: none;
+  background: none;
+  font-size: 25px;
+}
+
+section {
+  padding: 65px 8%;
+  scroll-margin-top: 70px;
+}
+
+.hero {
+  min-height: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  background: linear-gradient(120deg,#ffe5ef,#fff8fa);
+}
+
+.hero h1 {
+  font-size: clamp(35px,5vw,58px);
+  margin-bottom: 18px;
+}
+
+.hero h1 span {
+  color: #e77fa3;
+}
+
+.hero p {
+  color: #665d63;
+  line-height: 1.8;
+  max-width: 470px;
+}
+
+.hero img {
+  width: 40%;
+  max-width: 400px;
+  border-radius: 25px;
+  object-fit: cover;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--pink);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 13px 25px;
+  margin-top: 22px;
+  cursor: pointer;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: #dc7398;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.section-title h2 {
+  font-size: 30px;
+}
+
+.section-title p {
+  color: var(--gray);
+  margin-top: 8px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 22px;
+}
+
+.card {
+  background: white;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 4px 18px #00000009;
+  transition: .2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card .emoji {
+  font-size: 38px;
+  margin-bottom: 14px;
+}
+
+.card h3 {
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: var(--gray);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.exercise {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 13px;
+}
+
+.exercise .emoji {
+  font-size: 30px;
+}
+
+.exercise-info {
+  flex: 1;
+}
+
+.exercise-info small {
+  color: var(--gray);
+}
+
+.done {
+  accent-color: var(--pink);
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.panel {
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 4px 18px #00000009;
+  margin-top: 20px;
+}
+
+.timer {
+  text-align: center;
+  background: var(--light);
+  border-radius: 20px;
+  padding: 35px;
+}
+
+.timer h2 {
+  font-size: 55px;
+  color: #dc7398;
+  margin: 15px;
+}
+
+.timer button {
+  margin: 5px;
+}
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7,1fr);
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.day {
+  background: var(--light);
+  padding: 17px 5px;
+  text-align: center;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.day strong {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.day.active {
+  background: var(--pink);
+  color: white;
+}
+
+.progress-bar {
+  background: #f5dce5;
+  height: 13px;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+
+.progress-fill {
+  background: var(--pink);
+  height: 100%;
+  width: 0%;
+  transition: .3s;
+}
+
+footer {
+  text-align: center;
+  background: #29232a;
+  color: white;
+  padding: 35px 15px;
+}
+
+footer span {
+  color: #f5a5c1;
+}
+
+@media(max-width:700px) {
+  nav {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    background: white;
+    padding: 20px;
+    flex-direction: column;
+  }
+
+  nav.show {
+    display: flex;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero img {
+    width: 100%;
+  }
+
+  .calendar {
+    grid-template-columns: repeat(4,1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">FIT LIFE ♡</div>
+
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+  <nav id="menu">
+    <a href="#inicio">Início</a>
+    <a href="#treinos">Treinos</a>
+    <a href="#exercicios">Exercícios</a>
+    <a href="#agenda">Agenda</a>
+    <a href="#progresso">Progresso</a>
+  </nav>
+</header>
+
+<section class="hero" id="inicio">
+  <div>
+    <h1>Seu momento.<br>Sua evolução.<br><span>Seu FIT LIFE!</span></h1>
+    <p>Cuide de você, respeite seu ritmo e transforme seus treinos em momentos de autocuidado.</p>
+    <a href="#treinos" class="btn">Começar agora ♡</a>
+  </div>
+
+  <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=700"
+       alt="Pessoa praticando exercícios">
+</section>
+
+<section id="treinos">
+  <div class="section-title">
+    <h2>Escolha seu treino 🎀</h2>
+    <p>Encontre uma atividade para o seu dia.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="emoji">🦵</div>
+      <h3>Pernas</h3>
+      <p>Agachamentos, movimentos de fortalecimento e mobilidade.</p>
+      <button class="btn" onclick="selectWorkout('Pernas')">Ver treino</button>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🍑</div>
+      <h3>Glúteos</h3>
+      <p>Exercícios de fortalecimento e estabilidade.</p>
+      <button class="btn" onclick="selectWorkout('Glúteos')">Ver treino</button>
+    </div>
+
+    <div class="card">
+      <div class="emoji">💪</div>
+      <h3>Braços</h3>
+      <p>Movimentos para fortalecimento dos membros superiores.</p>
+      <button class="btn" onclick="selectWorkout('Braços')">Ver treino</button>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🧘</div>
+      <h3>Alongamento</h3>
+      <p>Mobilidade, flexibilidade e relaxamento.</p>
+      <button class="btn" onclick="selectWorkout('Alongamento')">Ver treino</button>
+    </div>
+  </div>
+
+  <div class="panel" id="workoutPanel">
+    <h3>Seu treino aparecerá aqui!</h3>
+    <p style="color:gray;margin-top:10px">Escolha uma categoria acima para visualizar os exercícios.</p>
+  </div>
+</section>
+
+<section id="exercicios">
+  <div class="section-title">
+    <h2>Biblioteca de exercícios</h2>
+    <p>Conheça alguns movimentos.</p>
+  </div>
+
+  <div class="panel">
+    <div class="exercise">
+      <div class="emoji">🏋️</div>
+      <div class="exercise-info">
+        <strong>Agachamento</strong>
+        <br><small>Fortalecimento das pernas</small>
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="emoji">🧘</div>
+      <div class="exercise-info">
+        <strong>Alongamento de braços</strong>
+        <br><small>Mobilidade e flexibilidade</small>
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="emoji">🚶</div>
+      <div class="exercise-info">
+        <strong>Caminhada</strong>
+        <br><small>Atividade aeróbica</small>
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="emoji">🌉</div>
+      <div class="exercise-info">
+        <strong>Ponte de glúteos</strong>
+        <br><small>Fortalecimento e estabilidade</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="agenda">
+  <div class="section-title">
+    <h2>Minha agenda 📅</h2>
+    <p>Organize sua semana com equilíbrio.</p>
+  </div>
+
+  <div class="panel">
+    <div class="calendar">
+      <div class="day"><strong>SEG</strong>Treino</div>
+      <div class="day"><strong>TER</strong>Mobilidade</div>
+      <div class="day"><strong>QUA</strong>Treino</div>
+      <div class="day"><strong>QUI</strong>Descanso</div>
+      <div class="day"><strong>SEX</strong>Treino</div>
+      <div class="day"><strong>SÁB</strong>Atividade leve</div>
+      <div class="day"><strong>DOM</strong>Descanso</div>
+    </div>
+  </div>
+</section>
+
+<section id="cronometro">
+  <div class="section-title">
+    <h2>Tempo de descanso ⏱️</h2>
+    <p>Respeite suas pausas entre os exercícios.</p>
+  </div>
+
+  <div class="timer">
+    <p>CRONÔMETRO</p>
+    <h2 id="time">01:00</h2>
+    <button class="btn" onclick="startTimer()">Iniciar</button>
+    <button class="btn" onclick="pauseTimer()">Pausar</button>
+    <button class="btn" onclick="resetTimer()">Reiniciar</button>
+  </div>
+</section>
+
+<section id="progresso">
+  <div class="section-title">
+    <h2>Meu progresso 🌷</h2>
+    <p>Acompanhe suas atividades concluídas.</p>
+  </div>
+
+  <div class="panel">
+    <h3>Exercícios concluídos</h3>
+    <h2 id="count" style="color:#e77fa3;font-size:40px">0</h2>
+
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress"></div>
+    </div>
+
+    <p id="progressText">Vamos começar sua jornada!</p>
+    <button class="btn" onclick="clearProgress()">Limpar progresso</button>
+  </div>
+</section>
+
+<footer>
+  <h2>FIT <span>LIFE ♡</span></h2>
+  <p>Seu espaço de movimento, saúde e bem-estar.</p>
+  <p style="margin-top:15px;font-size:12px">© 2026 FIT LIFE - Todos os direitos reservados.</p>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById("menu").classList.toggle("show");
+}
+
+const workouts = {
+  "Pernas": [
+    "Agachamento",
+    "Elevação de panturrilha",
+    "Extensão de joelhos",
+    "Caminhada leve"
+  ],
+  "Glúteos": [
+    "Ponte de glúteos",
+    "Abdução de quadril",
+    "Extensão de quadril",
+    "Agachamento confortável"
+  ],
+  "Braços": [
+    "Flexão na parede",
+    "Rosca com carga leve",
+    "Elevação de braços",
+    "Alongamento de braços"
+  ],
+  "Alongamento": [
+    "Alongamento de braços",
+    "Mobilidade de ombros",
+    "Alongamento de pernas",
+    "Respiração tranquila"
+  ]
+};
+
+let completed = JSON.parse(localStorage.getItem("fitDone") || "[]");
+
+function selectWorkout(name) {
+  const panel = document.getElementById("workoutPanel");
+
+  panel.innerHTML = `<h2>Treino de ${name} ♡</h2>
+  <p style="color:gray;margin:10px 0 20px">Marque os exercícios realizados.</p>`;
+
+  workouts[name].forEach((exercise, index) => {
+    const id = name + "-" + index;
+    const checked = completed.includes(id);
+
+    panel.innerHTML += `
+      <div class="exercise">
+        <div class="exercise-info">
+          <strong>${exercise}</strong>
+          <br><small>Faça no seu ritmo, respeitando seus limites.</small>
+        </div>
+        <input class="done" type="checkbox"
+          ${checked ? "checked" : ""}
+          onchange="toggleExercise('${id}',this.checked)">
+      </div>`;
+  });
+
+  panel.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function toggleExercise(id, checked) {
+  if (checked && !completed.includes(id)) {
+    completed.push(id);
+  } else {
+    completed = completed.filter(item => item !== id);
+  }
+
+  localStorage.setItem("fitDone",JSON.stringify(completed));
+  updateProgress();
+}
+
+function updateProgress() {
+  document.getElementById("count").innerText = completed.length;
+
+  let percent = Math.min(completed.length * 10,100);
+  document.getElementById("progress").style.width = percent + "%";
+
+  document.getElementById("progressText").innerText =
+    completed.length === 0
+    ? "Vamos começar sua jornada!"
+    : "Você já concluiu " + completed.length + " exercícios. Continue respeitando seu ritmo!";
+
+}
+
+function clearProgress() {
+  if(confirm("Deseja realmente apagar seu progresso?")) {
+    completed = [];
+    localStorage.removeItem("fitDone");
+    updateProgress();
+    document.getElementById("workoutPanel").innerHTML =
+      "<h3>Seu treino aparecerá aqui!</h3>";
+  }
+}
+
+let seconds = 60;
+let interval = null;
+
+function showTime() {
+  let min = Math.floor(seconds / 60);
+  let sec = seconds % 60;
+
+  document.getElementById("time").innerText =
+    String(min).padStart(2,"0") + ":" +
+    String(sec).padStart(2,"0");
+}
+
+function startTimer() {
+  if(interval !== null) return;
+
+  interval = setInterval(() => {
+    if(seconds > 0) {
+      seconds--;
+      showTime();
+    } else {
+      clearInterval(interval);
+      interval = null;
+      alert("Tempo de descanso finalizado! ♡");
+    }
+  },1000);
+}
+
+function pauseTimer() {
+  clearInterval(interval);
+  interval = null;
+}
+
+function resetTimer() {
+  pauseTimer();
+  seconds = 60;
+  showTime();
+}
+
+updateProgress();
+showTime();
+</script>
+
+</body>
+</html>
